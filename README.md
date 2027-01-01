@@ -1,5 +1,7 @@
 # 星识 · Knowledge Cosmos
 
+[在线体验星识 ↗](https://goodman2xxhhyy.github.io/-Knowledge-Cosmos/)
+
 在三维星图中探索高等数学。选一颗星球阅读概念，或跟着一艘失去速度信号的探测器，亲手试一试导数和积分。
 
 ![知识星图](docs/stars.png)
@@ -39,7 +41,7 @@
 
 ## Copyright
 
-Copyright © 2027 h84nr774d5-coder. All rights reserved.
+Copyright © 2027 goodman2xxhhyy. All rights reserved.
 
 No permission is granted to reproduce, modify, redistribute or commercially exploit the original content of this project without prior authorization, except as permitted by applicable law or GitHub's Terms of Service.
 
