@@ -1,0 +1,73 @@
+<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>星识 0.2 · 高等数学</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#040811;color:#edf6ff;font:14px "Microsoft Yahei",sans-serif;overflow:hidden}canvas,#sky,#labels,#lines{position:absolute;inset:0;width:100%;height:100%;touch-action:none}#sky{background-size:cover}#labels,#lines{pointer-events:none}button,input,textarea{font:inherit;color:inherit;background:none;border:0;outline-color:#80ede2}button{cursor:pointer;border-radius:10px;padding:9px 12px;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}button:hover,button.on{background:#87ecff19;color:#96f8ee}svg{vertical-align:middle;flex-shrink:0}header,footer,.stack,#hint,.glass,#panel,#tip{position:fixed}header{top:0;left:0;right:0;padding:24px 3%;display:flex;align-items:center;gap:12px;background:linear-gradient(#030612c9,transparent);pointer-events:none}header>*{pointer-events:auto}b{font-size:21px;letter-spacing:4px}small,.muted{color:#93abc1;font-size:12px}small{letter-spacing:2.5px;font-size:10px;display:block;margin-top:3px}.glass,#panel,#tip,.chip{background:#0b1423da;border:1px solid #9ac3ea33;backdrop-filter:blur(18px);border-radius:16px;box-shadow:0 8px 30px #01040b40}.glass{display:flex;gap:4px;align-items:center;padding:6px}.chip{position:relative;border-radius:24px;padding:11px 17px}#search{margin-left:auto;color:#a7bbce;width:218px;justify-content:flex-start}kbd{margin-left:auto;border:1px solid #ffffff35;padding:2px 6px;border-radius:5px}#progress{color:#a6eee4}footer{bottom:32px;left:3%;text-shadow:0 2px 12px black}h1{font-size:clamp(24px,2.1vw,36px);font-weight:500;letter-spacing:3px;margin:6px 0 10px}#chapter{padding:4px 0;color:#8ce4dc;letter-spacing:2px;font-size:12px}#dock{bottom:32px;left:50%;transform:translateX(-50%)}.sep{height:22px;width:1px;background:#aecffc30;margin:0 4px}.stack{bottom:32px;right:3%;flex-direction:column}.stack .sep{width:24px;height:1px}#hint{right:10%;bottom:48px;color:#96adc3;font-size:12px}.label{position:absolute;transform:translate(-50%,0);white-space:nowrap;letter-spacing:1px;text-shadow:0 1px 4px #000,0 0 9px #000,0 0 10px #000;font-size:14px}.active{color:#95fff3}.label.sun{font-size:17px;color:#ffe1a8}.label.moon{font-size:12px}.label:before{content:'';display:inline-block;background:var(--dot);width:5px;height:5px;border-radius:50%;margin:0 6px 3px 0;box-shadow:0 0 7px var(--dot)}
+#panel{top:88px;right:3%;width:min(384px,94vw);max-height:calc(100dvh - 180px);overflow:auto;padding:23px;scrollbar-width:thin;scrollbar-color:#455971 transparent}#tip{pointer-events:none;padding:14px;max-width:260px;font-size:13px;line-height:1.8}h2{font-weight:500;letter-spacing:2px;margin:10px 0 16px}p{line-height:1.85;color:#c4d3e3}h4{font-weight:500;color:#94e5da;margin:21px 0 8px}.row{width:100%;justify-content:flex-start;border-bottom:1px solid #ffffff12;border-radius:0;padding:13px 5px}.row span{margin-left:auto}.tag{font-size:13px;background:#92ceff0e;margin:3px 4px 3px 0}.formula,input,textarea{width:100%;border:1px solid #90bfdf38;border-radius:10px;padding:13px;background:#02091666}.formula{font:19px/1.6 Cambria Math,serif;color:#ffe2b3;text-align:center}textarea{resize:vertical;min-height:85px;line-height:1.6}summary{cursor:pointer;color:#92e6dc}#speed{width:56px}#close{float:right}#pause{background:#adf4eb;color:#09232b;border-radius:50%;padding:9px}#dock button{padding:10px}#dock #pause:hover{background:white}
+@media(max-width:1320px){#hint{display:none}#dock{left:53%}}@media(max-width:950px){#dock{left:50%;bottom:14px}footer{bottom:90px}.stack{bottom:90px}#panel{top:78px;max-height:calc(100dvh - 156px)}#search{width:auto}kbd,.wide{display:none}header{gap:4px;padding:15px 3%}.chip,header button{padding:9px}body:has(#panel:not([hidden])) footer{display:none}}
+@media(max-width:620px){#dock button{font-size:0;gap:0;padding:8px}#dock #speed{font-size:13px;width:43px}#dock{gap:0}.label{font-size:12px}small{font-size:8px}#panel{top:auto;bottom:76px;max-height:43dvh}body:has(#panel:not([hidden])) .stack{display:none}#panel.full{max-height:80dvh}#progress{font-size:12px}#fs{display:none}#tip{display:none}h1{font-size:21px}.stack button{padding:6px}}
+@media(min-width:621px){body:has(#panel:not([hidden])) .stack{right:auto;left:3%;bottom:150px}}@media(max-width:1100px){body:has(#panel:not([hidden])) footer{display:none}}</style>
+<div id=sky></div><canvas id=stars></canvas><canvas id=space></canvas><svg id=lines></svg><div id=labels></div>
+<header><svg width=46 height=46 viewBox="0 0 46 46" fill=none stroke="#9df3ea" stroke-width="1.6"><circle cx=23 cy=23 r="14" /><ellipse cx=23 cy=23 rx=24 ry=7 transform="rotate(-36 23 23)"/><circle cx=23 cy=23 r=4 fill="#aefff5"/><circle cx=35 cy=8 r=2 fill="white" /></svg><div><b>星识</b><small>KNOWLEDGE COSMOS</small></div>
+<button class=chip id=search title="搜索知识点"><span class=wide>搜索知识点</span><kbd>/</kbd></button><button class=chip id=progress></button><button id=observe title="纯观星模式"></button><button id=help title="操作指南"></button><button id=fs title="全屏"></button></header>
+<footer><button id=chapter></button><h1></h1><div class=muted id=count></div></footer>
+<div class="glass stack"><button id=home title="重置视角"></button><div class=sep></div><button id=plus title="放大"></button><button id=minus title="缩小"></button></div>
+<div id=hint>拖动旋转　·　滚轮缩放　·　双击飞近</div>
+<div class=glass id=dock><button id=slow title="减速"></button><button id=pause></button><button id=fast title="加速"></button><button id=speed title="切换速度">1×</button><div class=sep></div><button id=orbit class=on title=轨道>轨道</button><button id=names class=on title=标签>标签</button><button id=net title=关联>关联</button><div class=sep></div><button id=list title=星图目录>星图</button></div>
+<div id=tip hidden></div><aside id=panel hidden></aside>
+<style>.transit :is(header,footer,#dock,.stack,#launch,#hint,#labels){display:none}.transit #space{pointer-events:none}#stars{transform-origin:center}</style><style>
+:root{--sea:#99f4e4;--gold:#ffd59c}
+#launch{position:fixed;left:50%;top:25px;transform:translateX(-50%);border:1px solid #ffda9859;color:var(--gold);background:linear-gradient(110deg,#493422aa,#151622dd);border-radius:28px;padding:12px 21px;box-shadow:0 0 27px #f9c17c11;letter-spacing:1px}
+#launch:hover{background:#463428}#launch svg{color:#ffe6bf}#observe{color:#b6d1eb}
+body:has(#panel:not([hidden])) #launch,.lab #launch,.quiet #launch{display:none}
+.quiet header,.quiet footer,.quiet .glass,.quiet #hint,.quiet #labels,.quiet #lines,.quiet #tip,.quiet #panel,.lab header,.lab footer,.lab .glass,.lab #hint,.lab #labels,.lab #lines,.lab #tip,.lab #panel{display:none}
+#restore{position:fixed;bottom:24px;right:24px;opacity:.8;transition:opacity .8s}body:not(.quiet) #restore{display:none}
+#lab{position:fixed;inset:0;overflow:auto;background:linear-gradient(90deg,#040b16e8 0%,#040c18a8 32%,transparent 67%),linear-gradient(0deg,#020712cc,transparent 75%);animation:appear .7s ease}
+@keyframes appear{from{opacity:0;transform:translateY(8px)}}
+#bar{display:flex;align-items:center;justify-content:space-between;padding:24px 4vw;color:#bbccdf}
+#bar button{border:1px solid #bfeaff33;background:#05101fa8;border-radius:30px}
+#bar span{font:12px monospace;letter-spacing:3px;color:var(--sea)}
+#experiment{display:grid;grid-template-columns:39% 56%;justify-content:space-between;align-items:end;max-width:1680px;margin:auto;width:89%;padding:3vh 0 6vh;min-height:calc(100dvh - 94px)}
+#lesson{align-self:center}#lesson h2{font-size:clamp(30px,3.1vw,62px);font-weight:600;line-height:1.35;letter-spacing:1px;margin:20px 0}
+#lesson small{color:var(--gold);font-size:12px}#lesson p{font-size:clamp(14px,1.11vw,20px);line-height:1.9;margin:12px 0}
+#lesson strong{color:var(--sea);font-weight:500}#readout{font:clamp(36px,3.8vw,68px) Arial;letter-spacing:-1px;font-variant-numeric:tabular-nums;margin-top:6px;color:var(--sea)}#readout em{font-size:18px;font-style:normal}
+#adjust{background:none;border:none;accent-color:var(--sea);padding:0;margin:13px 0 4px;cursor:pointer;height:23px}
+.ends{display:flex;justify-content:space-between;color:#a0b5cb;font-size:12px}
+#rule{font:18px/1.5 Georgia,serif;color:#ffdda8;margin:10px 0;min-height:27px}
+#next,.primary{background:var(--sea);color:#08201f;border-radius:24px;padding:13px 23px;font-weight:600}
+#next:hover,.primary:hover{background:white;color:#072926}#next{margin:12px 8px 0 0}
+#graphbox{border:1px solid #accfee38;background:#061120d9;backdrop-filter:blur(16px);border-radius:20px;padding:19px 22px;box-shadow:0 20px 80px #02081170}
+#plot{width:100%;display:block;max-height:39vh;min-height:178px}
+#legend{font-size:13px;color:#a0b6cb;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#legend span{color:var(--gold)}#legend strong{color:var(--sea)}
+#probeCaption{font:12px monospace;color:#cfe7ff;letter-spacing:1px;margin-bottom:13px;text-align:right;text-shadow:0 1px 4px black}
+#outputNote{font-size:14px!important;color:#afc7da;min-height:3.7em}
+#sky,#stars{pointer-events:none}#stars{transition:opacity 1s}
+@media(max-width:1490px){#search{width:auto}#search span,kbd{display:none}}
+@media(max-width:1140px){#launch{top:79px}}@media(max-width:880px){#launch{top:76px;font-size:12px;padding:9px 15px}#experiment{display:flex;flex-direction:column-reverse;justify-content:flex-end;align-items:stretch;gap:22px;padding-top:22vh}#graphbox{padding:12px}#bar{padding:14px 4vw}#bar span{font-size:10px;letter-spacing:1px}#lesson h2{margin:10px 0;font-size:27px}#plot{min-height:140px;max-height:220px}#lesson p{font-size:14px}#lab{background:linear-gradient(0deg,#040911f5 50%,transparent 90%)}#legend{font-size:12px}#probeCaption{font-size:10px}#next{font-size:13px}}
+@media(max-width:620px){#observe{padding:4px}header small{display:none}header{gap:2px}header b{font-size:18px}#bar span{display:none}#launch{top:67px}}
+html,body{width:100%;height:100%;overflow:clip}
+#sky{overflow:clip}
+#probeCaption{font-size:13px;color:#f1fbff;text-shadow:0 1px 6px #000,0 0 9px #000}
+#bar button{background:#041225cc;color:#eaf7ff}
+#adjust{touch-action:pan-y}
+#mobileRead{color:var(--sea);font:14px monospace;display:block;text-align:center}
+#controls:has(#adjust:focus-visible){outline:1px solid #9cebdd}
+#lab:not([hidden]) #lesson{animation:appear .36s ease}
+@media(min-width:881px){#mobileRead{display:none}}
+@media(max-width:880px){#graphbox{background:#051020ed}#lab{background:linear-gradient(#050b19a6,transparent 18vh,#040911ef 58vh,#040911 82vh)}#lesson h2 br{display:none}#experiment{padding-top:20vh}#legend{font-size:11px}#lesson h2{font-size:23px}#controls{margin-bottom:10px}#adjust{margin-top:4px}#rule{font-size:16px}#lesson{width:100%}}
+@media(max-height:700px) and (min-width:881px){#lesson h2{font-size:26px;margin:9px 0}#lesson p{margin:6px 0;font-size:13px}#readout{font-size:30px}#experiment{padding:0 0 22px}#bar{padding:12px 4vw}#adjust{margin-top:5px}}
+@media(max-width:365px){header>div{display:none}}
+</style>
+<button id="launch"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 22 2 11 21l-1-8zM10 13 22 2M2 21l4-4"/></svg>探索任务　·　失联的探测器　↗</button>
+<button class="chip" id="restore">退出观星　Esc</button>
+<section id="lab" hidden><div id="bar"><button id="return">←　返回星图</button><span>KEPLER　 /　 FLIGHT LAB</span><button id="replay">▷　回放飞行</button></div>
+<div id="experiment"><article id="lesson">
+<small id="stage"></small><h2 id="question"></h2><p id="story"></p>
+<div id="rule"></div><div id="readout"></div><p id="measure"></p>
+<div id="controls"><output id="mobileRead"></output><input id="adjust" type="range" min="0" max="100" step="1"><div class="ends" id="ends"></div></div>
+<p id="outputNote" aria-live="polite"></p><button id="next"></button><button id="skip"></button>
+</article>
+<div><div id="probeCaption"></div><div id="graphbox"><div id="legend"></div><svg id="plot" viewBox="0 0 520 260" role="img"></svg></div></div>
+</div></section>
+
+<script>/*LIB*/</script><script>/*APP*/</script></html>
+
